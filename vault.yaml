@@ -1,0 +1,7 @@
+name: app-pain
+version: 1.0.0
+type: skill
+description: Mine app-store reviews into ranked pain-point clusters with evidence quotes.
+price: 0
+license: MIT
+entry: SKILL.md
