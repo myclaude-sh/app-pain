@@ -7,7 +7,7 @@ Mine app-store reviews into ranked pain-point clusters with evidence quotes.
 | | |
 |---|---|
 | **Category** | skills |
-| **Version** | 1.0.0 |
+| **Version** | 1.0.1 |
 | **Author** | [@hawkmill](https://myclaude.sh/u/hawkmill) |
 | **License** | MIT |
 | **Price** | Free |

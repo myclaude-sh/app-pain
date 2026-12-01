@@ -2,7 +2,7 @@
 name: app-pain
 display_name: App Pain
 description: Mine app-store reviews into ranked pain-point clusters with evidence quotes.
-version: 1.0.0
+version: 1.0.1
 author: hawkmill
 license: MIT
 tags: []

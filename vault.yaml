@@ -1,5 +1,5 @@
 name: app-pain
-version: 1.0.0
+version: 1.0.1
 type: skill
 description: Mine app-store reviews into ranked pain-point clusters with evidence quotes.
 price: 0
