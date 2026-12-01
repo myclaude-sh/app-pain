@@ -1,5 +1,5 @@
 name: app-pain
-version: 1.0.3
+version: 1.0.4
 type: skill
 description: Mine app-store reviews of any iOS/Android/macOS/WordPress/Chrome app into ranked pain-point clusters with evidence quotes. No API key needed.
 price: 0

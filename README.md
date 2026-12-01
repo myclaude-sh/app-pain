@@ -7,7 +7,7 @@ Mine app-store reviews of any iOS/Android/macOS/WordPress/Chrome app into ranked
 | | |
 |---|---|
 | **Category** | skills |
-| **Version** | 1.0.3 |
+| **Version** | 1.0.4 |
 | **Author** | [@hawkmill](https://myclaude.sh/u/hawkmill) |
 | **License** | MIT |
 | **Price** | Free |
@@ -32,46 +32,13 @@ npx skills add myclaude-sh/app-pain
 
 ## About
 
-# app-pain — Agent Skill for app-store pain-point mining
+# App Pain — Agent Skill for app-store pain-point mining
 
-[![GitHub stars](https://img.shields.io/github/stars/hawkmill/app-pain-skill?style=flat-square)](https://github.com/hawkmill/app-pain-skill/stargazers)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+Mine the negative reviews of **iOS, Android and macOS apps, WordPress plugins and Chrome extensions** into structured pain points — share %, severity, verbatim evidence — and compare competitors side by side. Works with Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode and any agent that reads `SKILL.md` and can run shell commands.
 
-An [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for [Claude Code](https://claude.com/code), Cursor, Codex and any agent that reads `SKILL.md`: mine iOS/Android app-store negative reviews into **structured pain points** — share %, severity, verbatim evidence — and compare competitors side by side.
+**Keywords**: app store reviews · review mining · competitor analysis · pain points · Claude skills · Cursor · Codex · ASO intelligence
 
-**Keywords**: MCP server · app store reviews · review mining · competitor analysis · pain points · Claude skills · Cursor · Codex · ASO intelligence
-
-Backed by the [App Pain API](https://hawkmill.com) (MCP-over-HTTP). **No API key needed** to start: the keyless allowance includes unlimited cached results (124 popular apps, plugins and extensions pre-analyzed) plus a few new analyses per day.
-
-## Why a skill instead of the MCP server?
-
-Same engine, different packaging:
-
-| | MCP server | Skill (this repo) |
-|---|---|---|
-| Token cost | Tool schemas live in context **every session** | Loaded **on demand** when a review-mining task appears |
-| Setup | Register in client config | Drop into your skills directory |
-| Works with | MCP clients only | Anything that reads SKILL.md (Claude Code, Cursor, human eyes) |
-
-Prefer MCP? The server is at `https://hawkmill.com/mcp` — one-click install buttons at https://hawkmill.com/docs#mcp.
-
-## Install
-
-```bash
-npx skills add hawkmill/app-pain-skill
-```
-
-or manually: clone this repo and point your agent at the `SKILL.md`.
-
-## Upgrade
-
-The skill is a local copy of this repo — it does not auto-update. When the keyless allowance errors or docs drift, refresh:
-
-```bash
-npx skills update app-pain
-```
-
-Current version lives in `SKILL.md` frontmatter (`version:`). The MCP server needs no upgrade — it is remote and always current.
+Backed by the App Pain API over MCP. **No API key needed** to start: the keyless allowance includes unlimited cached results (124 popular apps pre-analyzed) plus a few new analyses per day.
 
 ## Example prompts
 
@@ -79,13 +46,40 @@ Current version lives in `SKILL.md` frontmatter (`version:`). The MCP server nee
 - *"Compare the top 4 habit tracker apps' pain points and find a product gap."*
 - *"Mine the 1-star reviews of this Android app id and cluster the complaints."*
 
+## What you get
+
+| Tool | What it returns |
+|---|---|
+| `search_apps` | Android / iOS / macOS / WordPress / Chrome app IDs from a name |
+| `mine_app_pain_points` | Clustered pain points: title, share % of negatives, severity 1–5, verbatim quotes |
+| `get_app_reviews` | Raw reviews, 50 per page — verify every claim against the source |
+| `get_pain_trend` | How complaints drift over time per app |
+| `get_app_details` | Rating history and version info |
+
+## A typical report
+
+One comparison table (negative-review rate, each app's top pain point with share % and severity), then per-app sections with the most striking quote, a "common complaints" section across apps, and the findings unique to each app. Sample notes at the end so you know what was measured.
+
+## Requirements
+
+`curl` and `python3` — pre-installed on macOS and Linux; on Windows use WSL or Git Bash. Nothing else to install.
+
 ## Free tier
 
 | | Keyless | Free key | Paid |
 |---|---|---|---|
 | Cached results | unlimited | unlimited | unlimited |
 | New (cold) analyses | few/day | 30/mo + 10 bonus (after a 14-day Starter trial) | more |
-| Get it | nothing to do | https://hawkmill.com/#get-key | /buy |
+| Get it | nothing to do | [Free key](https://hawkmill.com/#get-key) | [Paid plans](https://hawkmill.com/#pricing) |
+
+## Need more analyses?
+
+The skill is free and stays free — you only ever pay the App Pain API for more *new* (uncached) analyses, never for the skill. Cached results are unlimited on every tier including keyless.
+
+- **Free key** → https://hawkmill.com/#get-key — 14-day Starter trial, then 30 cold analyses/month + 10 bonus
+- **Paid plans** → https://hawkmill.com/#pricing — Starter / Pro, monthly or yearly, higher cold-analysis quotas and the `refresh` parameter
+
+Register once, then send the key as an `x-api-key` header on the calls above (or set `APP_PAIN_API_KEY` and add `-H "x-api-key: $APP_PAIN_API_KEY"` to your curl).
 
 Optional env: `APP_PAIN_API_KEY` (your key), `APP_PAIN_PROXY` (only if your network needs it), `APP_PAIN_MCP_URL` (override endpoint).
 
@@ -94,6 +88,11 @@ Optional env: `APP_PAIN_API_KEY` (your key), `APP_PAIN_PROXY` (only if your netw
 - API docs: https://hawkmill.com/docs
 - MCP endpoint: `https://hawkmill.com/mcp`
 - Official MCP Registry: `io.github.hawkmill/app-pain-api`
+- Source: https://github.com/hawkmill/app-pain-skill (MIT)
+
+## License
+
+MIT
 
 
 ## Tags
