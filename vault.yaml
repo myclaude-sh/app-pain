@@ -1,7 +1,14 @@
 name: app-pain
-version: 1.0.1
+version: 1.0.3
 type: skill
-description: Mine app-store reviews into ranked pain-point clusters with evidence quotes.
+description: Mine app-store reviews of any iOS/Android/macOS/WordPress/Chrome app into ranked pain-point clusters with evidence quotes. No API key needed.
 price: 0
 license: MIT
 entry: SKILL.md
+tags:
+  - app-reviews
+  - market-research
+  - competitive-intelligence
+  - app-store
+  - claude-code
+  - skill
